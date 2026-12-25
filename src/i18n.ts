@@ -1,4 +1,4 @@
-import { BRAND, type FeatureId } from "./brand";
+import { BRAND } from "./brand";
 
 export type Lang = "en" | "th";
 
@@ -42,6 +42,13 @@ export const serviceUrl = (id: ServiceId, lang: Lang) => {
   return param ? `${BRAND.site}/${lang}/packages?service=${encodeURIComponent(param)}` : BRAND.serviceLine;
 };
 
+/** The three services named in the hero, one from each group. */
+export const FEATURED: { group: "know" | "guide" | "fortune"; id: ServiceId }[] = [
+  { group: "know", id: "face" },
+  { group: "guide", id: "day" },
+  { group: "fortune", id: "wallpaper" },
+];
+
 export const SERVICE_GROUPS: { id: "know" | "guide" | "fortune"; aura: "indigo" | "gold" | "rose"; items: ServiceId[] }[] = [
   { id: "know", aura: "indigo", items: ["face", "secret", "weekly", "love"] },
   { id: "guide", aura: "gold", items: ["questions", "quote", "day", "content"] },
@@ -58,24 +65,12 @@ export type Copy = {
   hero: { title: [string, string]; lead: string };
   companion: Entry;
   energy: Entry;
-  chart: { title: string; features: Record<FeatureId, { label: string; value: string }>; cta: string };
-  phone: {
-    alt: string;
-    tabs: [string, string, string];
-    pillars: string;
-    balance: string;
-    year: string;
-    month: string;
-    day: string;
-    hour: string;
-    animals: Record<"rabbit" | "rat" | "horse", string>;
-    dayMaster: string;
-    dayMasterValue: string;
-    elements: Record<"wood" | "fire" | "earth" | "metal" | "water", string>;
-  };
+  oneOff: { kicker: string; title: string; cta: string };
+  phone: { alt: string; date: string; name: string; note: string };
   about: { statement: string; tagline: string };
   services: {
     title: string;
+    lead: string;
     groups: Record<"know" | "guide" | "fortune", string>;
     items: Record<ServiceId, Entry>;
     line: string;
@@ -113,28 +108,12 @@ export const copy: Record<Lang, Copy> = {
       title: "Positive Energy",
       body: "Feel positive energy every day, living with more confidence, balance, and happiness.",
     },
-    chart: {
-      title: "Your BaZi chart",
-      features: {
-        pillars: { label: "Character", value: "Four Pillars" },
-        elements: { label: "Balance", value: "Five Elements" },
-        luck: { label: "Timing", value: "Luck Cycle" },
-      },
-      cta: "Try 1 question free",
-    },
+    oneOff: { kicker: "One-off readings", title: "One reading at a time", cta: "Choose a reading" },
     phone: {
-      alt: "U Destiny on a phone, showing a sample Four Pillars chart and its five-element balance",
-      tabs: ["Your chart", "Luck cycle", "Today"],
-      pillars: "Four Pillars",
-      balance: "Five Elements",
-      year: "Year",
-      month: "Month",
-      day: "Day",
-      hour: "Hour",
-      animals: { rabbit: "Rabbit", rat: "Rat", horse: "Horse" },
-      dayMaster: "Day Master",
-      dayMasterValue: "Yang Earth",
-      elements: { wood: "Wood", fire: "Fire", earth: "Earth", metal: "Metal", water: "Water" },
+      alt: "A phone lock screen with a U Destiny Lucky Wallpaper",
+      date: "Friday 25 December",
+      name: "Lucky Wallpaper",
+      note: "Matched to your element",
     },
     about: {
       statement:
@@ -143,6 +122,7 @@ export const copy: Record<Lang, Copy> = {
     },
     services: {
       title: "Our services",
+      lead: "Pick only what you want to know. Each service is a one-off, with no subscription.",
       groups: { know: "Know yourself", guide: "Guide your days", fortune: "Invite good fortune" },
       line: "On LINE",
       items: {
@@ -203,28 +183,12 @@ export const copy: Record<Lang, Copy> = {
       title: "พลังบวก",
       body: "มีพลังบวกทุกวัน ใช้ชีวิตอย่างมั่นใจ สมดุล และมีความสุขมากขึ้น",
     },
-    chart: {
-      title: "ผังปาจื้อของคุณ",
-      features: {
-        pillars: { label: "ตัวตน", value: "สี่เสา" },
-        elements: { label: "สมดุล", value: "ห้าธาตุ" },
-        luck: { label: "จังหวะชีวิต", value: "วัยจร" },
-      },
-      cta: "ทดลองฟรี 1 คำถาม",
-    },
+    oneOff: { kicker: "บริการรายครั้ง", title: "เลือกดูทีละเรื่อง", cta: "เลือกบริการ" },
     phone: {
-      alt: "U Destiny บนโทรศัพท์ แสดงตัวอย่างผังสี่เสาและสมดุลห้าธาตุ",
-      tabs: ["ผังของคุณ", "วัยจร", "วันนี้"],
-      pillars: "สี่เสา",
-      balance: "ห้าธาตุ",
-      year: "ปี",
-      month: "เดือน",
-      day: "วัน",
-      hour: "ยาม",
-      animals: { rabbit: "เถาะ", rat: "ชวด", horse: "มะเมีย" },
-      dayMaster: "ธาตุประจำตัว",
-      dayMasterValue: "ดินหยาง",
-      elements: { wood: "ไม้", fire: "ไฟ", earth: "ดิน", metal: "ทอง", water: "น้ำ" },
+      alt: "หน้าจอล็อกโทรศัพท์ที่ใช้วอลเปเปอร์มงคลจาก U Destiny",
+      date: "วันศุกร์ที่ 25 ธันวาคม",
+      name: "วอลเปเปอร์มงคล",
+      note: "เสริมมงคลตามธาตุของคุณ",
     },
     about: {
       statement:
@@ -233,6 +197,7 @@ export const copy: Record<Lang, Copy> = {
     },
     services: {
       title: "บริการของเรา",
+      lead: "เลือกเฉพาะเรื่องที่คุณอยากรู้ ทุกบริการเป็นแบบรายครั้ง ไม่ต้องสมัครสมาชิก",
       groups: { know: "รู้จักตัวเอง", guide: "นำทางทุกวัน", fortune: "เสริมสิริมงคล" },
       line: "ทาง LINE",
       items: {

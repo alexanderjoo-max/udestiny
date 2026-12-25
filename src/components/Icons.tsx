@@ -88,20 +88,26 @@ export function Icon({ id }: { id: keyof typeof PATHS }) {
   );
 }
 
+export function Crescent() {
+  return (
+    <svg className="logo-ring" viewBox="0 0 64 64" aria-hidden="true">
+      <defs>
+        <linearGradient id="ring-gold" x1="0" y1="1" x2="1" y2="0">
+          <stop offset="0" stopColor="#d99f5c" />
+          <stop offset=".5" stopColor="#fff0d6" />
+          <stop offset="1" stopColor="#e3ae6d" />
+        </linearGradient>
+      </defs>
+      <path fill="url(#ring-gold)" d="M18 9.5C35-1 61 6 60 27c-.3 5-2.5 9-5.6 12.3C57 34.5 58 31 57.3 26 55.3 9.5 36 3 18 9.5z" />
+      <path fill="url(#ring-gold)" d="M4.8 24C-1 44 10 60.5 28 60c6.5-.2 12-3.2 16.4-8.2C39 55.5 34 57 28.5 56.7 11.5 56 2.5 42 4.8 24z" />
+    </svg>
+  );
+}
+
 export function Logo() {
   return (
     <span className="logo">
-      <svg className="logo-ring" viewBox="0 0 64 64" aria-hidden="true">
-        <defs>
-          <linearGradient id="ring-gold" x1="0" y1="1" x2="1" y2="0">
-            <stop offset="0" stopColor="#d99f5c" />
-            <stop offset=".5" stopColor="#fff0d6" />
-            <stop offset="1" stopColor="#e3ae6d" />
-          </linearGradient>
-        </defs>
-        <path fill="url(#ring-gold)" d="M18 9.5C35-1 61 6 60 27c-.3 5-2.5 9-5.6 12.3C57 34.5 58 31 57.3 26 55.3 9.5 36 3 18 9.5z" />
-        <path fill="url(#ring-gold)" d="M4.8 24C-1 44 10 60.5 28 60c6.5-.2 12-3.2 16.4-8.2C39 55.5 34 57 28.5 56.7 11.5 56 2.5 42 4.8 24z" />
-      </svg>
+      <Crescent />
       <span className="logo-u">U</span>
       <span className="logo-word">Destiny</span>
     </span>

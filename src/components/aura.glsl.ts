@@ -2,8 +2,8 @@ export const VERT = `attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}`;
 
 /**
  * One shader draws every ribbon of light on the site.
- * v = 0 page background (opaque plum), 1 portrait card, 2 indigo, 3 rose, 4 gold.
- * Variants 1-4 are drawn on black and composited with mix-blend-mode: screen.
+ * v = 0 page background (opaque plum), 1 portrait card, 2 indigo, 3 rose, 4 gold,
+ * 5 phone wallpaper. Variants 1-5 are drawn on black and composited with mix-blend-mode: screen.
  */
 export const FRAG = `
 precision highp float;
@@ -77,6 +77,13 @@ void main(){
     c += mix(GOLD, IVORY, .4) * exp(-dot(f, f) * 2.4) * .8;
     f *= vec2(.5, .36);
     c += LILAC * exp(-dot(f, f) * 2.4) * .16;
+  } else if (v > 4.5) {
+    // Lucky Wallpaper: ribbons rise through a halo.
+    vec2 q = p - vec2(0., -.03);
+    c += mix(LILAC, GOLD, .6) * exp(-dot(q, q) * 16.) * .5;
+    c += INDIGO * exp(-dot(p - vec2(.2, .5), p - vec2(.2, .5)) * 5.) * .4;
+    c += sheet(vec2(q.y, q.x), 5.0, .12, 5.6, GOLD, INDIGO) * 1.1;
+    c += sheet(vec2(q.y - .1, -q.x), 2.2, .10, 4.4, ROSE, LILAC) * .7;
   } else {
     vec3 a = v < 2.5 ? INDIGO : (v < 3.5 ? ROSE : GOLD);
     vec3 b = v < 2.5 ? LILAC : (v < 3.5 ? mix(GOLD, ROSE, .4) : mix(ROSE, GOLD, .5));

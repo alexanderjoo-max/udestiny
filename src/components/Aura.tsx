@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { FRAG, VERT } from "./aura.glsl";
 
-const VARIANTS = { page: 0, portrait: 1, indigo: 2, rose: 3, gold: 4 } as const;
+const VARIANTS = { page: 0, portrait: 1, indigo: 2, rose: 3, gold: 4, wallpaper: 5 } as const;
 export type AuraVariant = keyof typeof VARIANTS;
 
 type Renderer = {

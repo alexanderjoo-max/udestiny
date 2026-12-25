@@ -1,6 +1,6 @@
 /**
- * Everything that makes this a U Destiny product rather than a WoBazi one.
- * WoBazi is the engine. It appears only as the "Powered by" credit and is never linked.
+ * U Destiny's brand details. U Destiny sells one-off readings; it is not the WoBazi app.
+ * WoBazi appears only as the "Powered by" credit and is never linked.
  */
 const SITE = "https://www.udestinyglobal.com";
 const LINE = "https://lin.ee/iI4t8Bj";
@@ -25,7 +25,3 @@ export const BRAND = {
 } as const;
 
 export type SocialId = (typeof BRAND.socials)[number]["id"];
-
-/** WoBazi features offered under the U Destiny name, in the order the hero lists them. */
-export const FEATURES = ["pillars", "elements", "luck"] as const;
-export type FeatureId = (typeof FEATURES)[number];

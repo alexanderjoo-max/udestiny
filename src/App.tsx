@@ -2,8 +2,9 @@ import { useEffect, useState, type MouseEvent } from "react";
 import Aura from "./components/Aura";
 import { Icon, Logo, PoweredBy, SocialGlyph } from "./components/Icons";
 import Phone from "./components/Phone";
-import { BRAND, FEATURES } from "./brand";
+import { BRAND } from "./brand";
 import {
+  FEATURED,
   LANGS,
   PARTNERS,
   SERVICE_GROUPS,
@@ -155,18 +156,20 @@ export default function App() {
             <Aura variant="portrait" animate />
             <Phone t={t.phone} />
             <div className="portrait-info">
-              <p className="flanked">{BRAND.name}</p>
-              <h2>{t.chart.title}</h2>
+              <p className="flanked">{t.oneOff.kicker}</p>
+              <h2>{t.oneOff.title}</h2>
               <dl className="facts">
-                {FEATURES.map((id) => (
+                {FEATURED.map(({ group, id }) => (
                   <div key={id}>
-                    <dt>{t.chart.features[id].label}</dt>
-                    <dd>{t.chart.features[id].value}</dd>
+                    <dt>{t.services.groups[group]}</dt>
+                    <dd>
+                      <a href={serviceUrl(id, lang)}>{t.services.items[id].title}</a>
+                    </dd>
                   </div>
                 ))}
               </dl>
-              <a className="btn" href={freeQuestionUrl(lang)}>
-                {t.chart.cta}
+              <a className="btn" href="#services">
+                {t.oneOff.cta}
               </a>
               <PoweredBy />
             </div>
@@ -186,6 +189,7 @@ export default function App() {
         <section className="services wrap" id="services">
           <h2>{t.services.title}</h2>
           <div className="rule" />
+          <p className="lead">{t.services.lead}</p>
           <div className="panels">
             {SERVICE_GROUPS.map((group) => (
               <section className={`panel tint-${group.aura}`} key={group.id}>

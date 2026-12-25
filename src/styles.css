@@ -726,6 +726,305 @@ a {
   color: var(--sand);
 }
 
+/* Shop: home teaser */
+.teaser {
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 520px);
+  align-items: center;
+  gap: 48px clamp(40px, 7vw, 120px);
+  padding-top: clamp(90px, 11vw, 150px);
+}
+.teaser .lead {
+  margin: 22px 0 32px;
+}
+.teaser-list {
+  padding: 14px 32px;
+  border: 1px solid var(--edge);
+  border-radius: 24px;
+  background: rgba(43, 27, 48, 0.72);
+}
+.teaser-list li + li {
+  border-top: 1px solid var(--hair);
+}
+.teaser-list a {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 15px;
+  font-family: var(--display);
+  font-size: 22px;
+}
+.teaser-list a:hover {
+  color: var(--gold);
+}
+.teaser-list small {
+  margin-right: 4px;
+  font-family: var(--body);
+  font-size: 15px;
+  color: var(--sand);
+}
+:lang(th) .teaser-list a {
+  font-size: 20px;
+}
+
+/* Shop: page */
+.price,
+.teaser-list a span:last-child {
+  /* Only the Thai fallback font has a light weight, and it supplies the baht sign. */
+  font-weight: 300;
+}
+.price {
+  font-family: "Gilda Display", "Noto Serif Thai", serif;
+  font-size: 34px;
+  line-height: 1.2;
+  white-space: nowrap;
+  background: var(--gold-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.shop-head {
+  padding-block: clamp(48px, 7vw, 96px) clamp(40px, 5vw, 64px);
+}
+.shop-head h1 {
+  font-size: clamp(40px, 5.2vw, 80px);
+  line-height: 1.1;
+}
+:lang(th) .shop-head h1 {
+  font-size: clamp(32px, 4.2vw, 62px);
+  line-height: 1.4;
+  font-weight: 300;
+}
+.shop-head .lead {
+  margin-top: 22px;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 34px;
+}
+.chips a {
+  padding: 10px 20px;
+  border: 1px solid var(--edge);
+  border-radius: 999px;
+  background: rgba(43, 27, 48, 0.6);
+  line-height: 1.4;
+  transition: border-color 0.3s;
+}
+.chips a:hover {
+  border-color: var(--gold);
+}
+.aisle {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 32px;
+  padding-block: 40px;
+  border-top: 1px solid var(--hair);
+}
+.aisle > h2 {
+  font-size: 32px;
+  line-height: 1.25;
+}
+:lang(th) .aisle > h2 {
+  font-size: 28px;
+  line-height: 1.5;
+}
+.goods {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.goods-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.good {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 26px;
+  border: 1px solid var(--edge);
+  border-radius: 22px;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+.good:hover {
+  border-color: var(--tint);
+  box-shadow: 0 0 30px color-mix(in srgb, var(--tint) 22%, transparent);
+}
+.good-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.good .ring,
+.detail .ring {
+  width: 64px;
+  height: 64px;
+}
+.good .icon,
+.detail .icon {
+  width: 30px;
+  height: 30px;
+}
+.good h3 {
+  margin-top: 20px;
+  font-size: 25px;
+  line-height: 1.25;
+}
+:lang(th) .good h3 {
+  font-size: 22px;
+  line-height: 1.5;
+}
+.good p {
+  margin: 6px 0 22px;
+  font-size: 17px;
+  line-height: 1.45;
+  color: var(--sand);
+  text-wrap: pretty;
+}
+:lang(th) .good p {
+  font-size: 16px;
+  line-height: 1.6;
+}
+.good-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+}
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.tags span {
+  padding: 3px 11px;
+  border: 1px solid var(--edge);
+  border-radius: 999px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--sand);
+}
+.good-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+}
+.good:hover .svc-arrow {
+  transform: translateX(4px);
+}
+
+/* Shop: item detail */
+.locked {
+  overflow: hidden;
+}
+.detail {
+  width: min(820px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  overflow: auto;
+  border: 1px solid #f3d3ab;
+  border-radius: 30px;
+  background-color: #26152c;
+  color: var(--ivory);
+}
+.detail::backdrop {
+  background: rgba(16, 7, 18, 0.78);
+}
+.detail-body {
+  position: relative;
+  isolation: isolate;
+  /* The ribbons screen-blend against this element, so it needs the tint itself. */
+  background: inherit;
+  padding: clamp(26px, 5vw, 48px);
+}
+.detail h2 {
+  margin-top: 20px;
+  font-size: clamp(32px, 4vw, 44px);
+}
+.detail .lead {
+  margin: 8px 0 16px;
+}
+.detail-close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--edge);
+  border-radius: 50%;
+  background: rgba(26, 13, 29, 0.5);
+  cursor: pointer;
+}
+.detail-close svg {
+  width: 20px;
+  height: 20px;
+  stroke: var(--ivory);
+  stroke-width: 1.5;
+}
+.detail-lists {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 28px 40px;
+  margin-block: 30px;
+  padding-block: 28px;
+  border-block: 1px solid var(--hair);
+}
+.detail-lists h3 {
+  font-size: 21px;
+}
+.detail-lists li {
+  position: relative;
+  margin-top: 10px;
+  padding-left: 22px;
+  font-size: 17px;
+  line-height: 1.45;
+  color: var(--sand);
+}
+:lang(th) .detail-lists li {
+  font-size: 16px;
+  line-height: 1.6;
+}
+.detail-lists li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.55em;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--tint);
+  box-shadow: 0 0 8px var(--tint);
+}
+.detail-buy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px 28px;
+}
+.detail-buy .price {
+  display: block;
+  font-size: 50px;
+}
+.once {
+  color: var(--sand);
+}
+.order-note {
+  margin-top: 16px;
+  color: var(--sand);
+  font-size: 16px;
+}
+
 /* Partners */
 .partners {
   padding-block: clamp(90px, 11vw, 150px);
@@ -764,6 +1063,9 @@ a {
 }
 
 /* Contact */
+.shop + .contact {
+  padding-top: 56px;
+}
 .contact-card {
   display: grid;
   grid-template-columns: 1fr auto;
@@ -844,6 +1146,10 @@ a {
 }
 
 @media (max-width: 1240px) {
+  .aisle {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
   .portrait-info {
     padding-right: 20px;
   }
@@ -872,6 +1178,12 @@ a {
 }
 
 @media (max-width: 1080px) {
+  .teaser {
+    grid-template-columns: 1fr;
+  }
+  .goods-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
   .hero {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas: "copy" "card" "rings";
@@ -974,6 +1286,20 @@ a {
 }
 
 @media (max-width: 720px) {
+  .goods,
+  .goods-3,
+  .detail-lists {
+    grid-template-columns: 1fr;
+  }
+  .good {
+    padding: 22px;
+  }
+  .teaser-list {
+    padding: 8px 22px;
+  }
+  .detail-buy .btn {
+    width: 100%;
+  }
   :root {
     --nav-h: 66px;
   }

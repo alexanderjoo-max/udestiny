@@ -61,7 +61,7 @@ export type Copy = {
   title: string;
   description: string;
   skip: string;
-  nav: { about: string; services: string; partners: string; contact: string; login: string; menu: string; language: string };
+  nav: { about: string; services: string; shop: string; partners: string; contact: string; login: string; menu: string; language: string };
   hero: { title: [string, string]; lead: string };
   companion: Entry;
   energy: Entry;
@@ -90,6 +90,7 @@ export const copy: Record<Lang, Copy> = {
     nav: {
       about: "About",
       services: "Services",
+      shop: "Shop",
       partners: "Partners",
       contact: "Contact",
       login: "Log in",
@@ -165,6 +166,7 @@ export const copy: Record<Lang, Copy> = {
     nav: {
       about: "เกี่ยวกับเรา",
       services: "บริการ",
+      shop: "ร้านค้า",
       partners: "พาร์ทเนอร์",
       contact: "ติดต่อเรา",
       login: "เข้าสู่ระบบ",

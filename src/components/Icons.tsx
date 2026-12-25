@@ -1,8 +1,9 @@
 import type { ReactNode } from "react";
 import { BRAND, type SocialId } from "../brand";
 import type { ServiceId } from "../i18n";
+import type { ItemId } from "../shop";
 
-const PATHS: Record<ServiceId | "companion" | "energy", ReactNode> = {
+const PATHS: Record<ServiceId | ItemId | "companion" | "energy", ReactNode> = {
   companion: (
     <>
       <circle cx="9" cy="8.2" r="3.2" />
@@ -14,6 +15,90 @@ const PATHS: Record<ServiceId | "companion" | "energy", ReactNode> = {
     <>
       <circle cx="12" cy="12" r="3.8" />
       <path d="M12 2.8v2.7M12 18.5v2.7M2.8 12h2.7M18.5 12h2.7M5.5 5.5l1.9 1.9M16.6 16.6l1.9 1.9M18.5 5.5l-1.9 1.9M7.4 16.6l-1.9 1.9" />
+    </>
+  ),
+  "couple-report": (
+    <>
+      <circle cx="9" cy="12" r="5.5" />
+      <circle cx="15" cy="12" r="5.5" />
+    </>
+  ),
+  "ex-autopsy": (
+    <path d="M12 7.3A4.3 4.3 0 0 0 4 9.4C4 15.2 12 20 12 20s8-4.8 8-10.6a4.3 4.3 0 0 0-8-2.1l-1.8 3.4 3.2 2-2 3.3" />
+  ),
+  "opening-date": (
+    <>
+      <path d="M5 10.5V20h14v-9.5M4 6.5 5.5 4h13L20 6.5V8a2.67 2.67 0 0 1-5.33 0 2.67 2.67 0 0 1-5.34 0A2.67 2.67 0 0 1 4 8z" />
+      <path d="M10 20v-5h4v5" />
+    </>
+  ),
+  "cofounder-report": (
+    <>
+      <circle cx="7.5" cy="8" r="2.8" />
+      <circle cx="16.5" cy="8" r="2.8" />
+      <path d="M2.5 18.5c.2-3.3 2.1-5 5-5 2 0 3.5.8 4.5 2.3 1-1.5 2.5-2.3 4.5-2.3 2.9 0 4.8 1.7 5 5" />
+    </>
+  ),
+  "power-days": (
+    <>
+      <rect x="4" y="5.5" width="16" height="14.5" rx="2.2" />
+      <path d="M4 10h16M8.5 3.5v4M15.5 3.5v4M12 12c.3 1.7 1.1 2.5 2.8 2.8-1.7.3-2.5 1.1-2.8 2.8-.3-1.7-1.1-2.5-2.8-2.8 1.7-.3 2.5-1.1 2.8-2.8z" />
+    </>
+  ),
+  "wedding-date": (
+    <>
+      <circle cx="8.8" cy="15" r="5.2" />
+      <circle cx="15.2" cy="15" r="5.2" />
+      <path d="m8.8 9.8-2-2.6L8 5h1.6l1.2 2.2z" />
+    </>
+  ),
+  "car-pickup-date": (
+    <>
+      <path d="M4 16.5v-4l2-5.2A2 2 0 0 1 7.9 6h8.2A2 2 0 0 1 18 7.3l2 5.2v4zM4 12.5h16M5.5 16.5v2.2M18.5 16.5v2.2" />
+      <path d="M7.3 14.5h.1M16.6 14.5h.1" />
+    </>
+  ),
+  "phone-number": (
+    <>
+      <rect x="6.5" y="3" width="11" height="18" rx="2.4" />
+      <path d="M10 7.5v.1M14 7.5v.1M10 11v.1M14 11v.1M10 14.5v.1M14 14.5v.1M11 18.3h2" />
+    </>
+  ),
+  "house-number": (
+    <>
+      <path d="m3.5 11.5 8.5-7.5 8.5 7.5M6 9.5V20h12V9.5" />
+      <path d="M11 12.3l1.5-1V17M10.8 17h3.3" />
+    </>
+  ),
+  "licence-plate": (
+    <>
+      <rect x="3" y="7" width="18" height="10" rx="2" />
+      <path d="M7 10.5v3M10.3 10.5v3M13.7 10.5v3M17 10.5v3" />
+    </>
+  ),
+  "annual-forecast": (
+    <>
+      <circle cx="12" cy="12" r="8.5" />
+      <path d="M12 3.5v2M12 18.5v2M3.5 12h2M18.5 12h2M12 12l3.5-3.5M12 12v-4" />
+    </>
+  ),
+  "ten-year-map": (
+    <>
+      <path d="M3.5 19 9 10l3.5 4.5L16 8l4.5 11z" />
+      <path d="M16 8V4l3 1.2L16 6.4" />
+    </>
+  ),
+  "ten-questions": (
+    <>
+      <path d="M20 11.5c0 4-3.6 7-8 7-1 0-2-.1-2.9-.4L4.5 20l1.3-3.7A6.5 6.5 0 0 1 4 11.5c0-4 3.6-7 8-7s8 3 8 7z" />
+      <path d="M10.3 9.7a1.85 1.85 0 1 1 2.7 1.7c-.7.3-1 .7-1 1.3M12 15.2v.1" />
+    </>
+  ),
+  "aura-pass": (
+    <>
+      <circle cx="12" cy="9.5" r="2.2" />
+      <path d="M8 18c.2-3 1.7-4.6 4-4.6s3.8 1.6 4 4.6" />
+      <path d="M6.2 15.5a7.3 7.3 0 1 1 11.6 0M3.8 17.5a10 10 0 1 1 16.4 0" />
     </>
   ),
   face: (

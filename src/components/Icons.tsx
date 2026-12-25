@@ -199,14 +199,14 @@ export function Logo() {
   );
 }
 
-/** The credit reads the same in every language. It is deliberately not a link. */
+/** The credit reads the same in every language. */
 export function PoweredBy() {
-  const { name, logo } = BRAND.poweredBy;
+  const { name, logo, href } = BRAND.poweredBy;
   return (
-    <p className="powered" lang="en">
+    <a className="powered" lang="en" href={href} target="_blank" rel="noopener">
       Powered by
       <img src={`${import.meta.env.BASE_URL}${logo}`} width={600} height={115} alt={name} />
-    </p>
+    </a>
   );
 }
 

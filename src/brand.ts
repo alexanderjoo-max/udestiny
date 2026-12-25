@@ -1,6 +1,6 @@
 /**
  * U Destiny's brand details. U Destiny sells one-off readings; it is not the WoBazi app.
- * WoBazi appears only as the "Powered by" credit and is never linked.
+ * WoBazi appears only as the "Powered by" credit, which links to wobazi.com.
  */
 const SITE = "https://www.udestinyglobal.com";
 const LINE = "https://lin.ee/iI4t8Bj";
@@ -12,7 +12,7 @@ export const BRAND = {
   line: LINE,
   /** LINE account that takes bookings for services not yet on the site */
   serviceLine: "https://lin.ee/RZBTgBc",
-  poweredBy: { name: "WoBazi", logo: "wobazi-logo.png" },
+  poweredBy: { name: "WoBazi", logo: "wobazi-logo.png", href: "https://wobazi.com" },
   socials: [
     { id: "facebook", name: "Facebook", href: "https://www.facebook.com/UdestinyAi" },
     { id: "instagram", name: "Instagram", href: "https://www.instagram.com/udestinyai/" },

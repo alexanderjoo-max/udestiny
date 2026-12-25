@@ -544,9 +544,10 @@ a {
   padding-inline: 26px;
 }
 .powered {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 10px;
+  padding-block: 10px;
   font-size: 16px;
   line-height: 1;
   color: var(--sand);
@@ -555,8 +556,11 @@ a {
 .powered img {
   width: 110px;
 }
+.powered:hover {
+  color: var(--ivory);
+}
 .portrait-info .powered {
-  margin-top: 22px;
+  margin-top: 12px;
 }
 .facts {
   display: grid;

@@ -1,4 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#141318"/>
-  <text x="32" y="44" text-anchor="middle" font-family="Georgia, serif" font-size="36" fill="#E2B7E0">命</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#241329"/><g transform="translate(6 6) scale(.81)" fill="#f0c78f"><path d="M18 9.5C35-1 61 6 60 27c-.3 5-2.5 9-5.6 12.3C57 34.5 58 31 57.3 26 55.3 9.5 36 3 18 9.5z"/><path d="M4.8 24C-1 44 10 60.5 28 60c6.5-.2 12-3.2 16.4-8.2C39 55.5 34 57 28.5 56.7 11.5 56 2.5 42 4.8 24z"/></g><path d="M22 21v14c0 6 4 9.5 10 9.5S42 41 42 35V21" fill="none" stroke="#fdf3e4" stroke-width="3.6"/></svg>

@@ -1,463 +1,283 @@
-export type Lang = "en" | "th" | "zh";
+import { BRAND, type FeatureId } from "./brand";
 
-export const LANGS: { id: Lang; label: string }[] = [
-  { id: "en", label: "English" },
-  { id: "th", label: "ไทย" },
-  { id: "zh", label: "中文" },
+export type Lang = "en" | "th";
+
+export const LANGS: { id: Lang; label: string; name: string }[] = [
+  { id: "en", label: "EN", name: "English" },
+  { id: "th", label: "ไทย", name: "ภาษาไทย" },
 ];
 
-type Copy = {
-  nav: {
-    services: string;
-    about: string;
-    partners: string;
-    contact: string;
-    cta: string;
-    ctaShort: string;
+export const loginUrl = (lang: Lang) => `${BRAND.site}/${lang}/login`;
+export const freeQuestionUrl = (lang: Lang) => `${BRAND.site}/${lang}/packages/free-1-question`;
+
+export type ServiceId =
+  | "face"
+  | "secret"
+  | "weekly"
+  | "love"
+  | "questions"
+  | "quote"
+  | "day"
+  | "content"
+  | "number"
+  | "wallpaper"
+  | "bazi"
+  | "amulet";
+
+/** `service` opens that service on the U Destiny app. Services without one are booked on LINE. */
+const SERVICE_PARAM: Partial<Record<ServiceId, string>> = {
+  face: "Face Reading",
+  secret: "Secret Character",
+  weekly: "Weekly Character",
+  love: "Love Horoscope",
+  questions: "Daily Mood",
+  quote: "Daily Quote",
+  number: "Lucky Number",
+  wallpaper: "Lucky Wallpaper",
+};
+
+export const onLine = (id: ServiceId) => !SERVICE_PARAM[id];
+export const serviceUrl = (id: ServiceId, lang: Lang) => {
+  const param = SERVICE_PARAM[id];
+  return param ? `${BRAND.site}/${lang}/packages?service=${encodeURIComponent(param)}` : BRAND.serviceLine;
+};
+
+export const SERVICE_GROUPS: { id: "know" | "guide" | "fortune"; aura: "indigo" | "gold" | "rose"; items: ServiceId[] }[] = [
+  { id: "know", aura: "indigo", items: ["face", "secret", "weekly", "love"] },
+  { id: "guide", aura: "gold", items: ["questions", "quote", "day", "content"] },
+  { id: "fortune", aura: "rose", items: ["number", "wallpaper", "bazi", "amulet"] },
+];
+
+type Entry = { title: string; body: string };
+
+export type Copy = {
+  title: string;
+  description: string;
+  skip: string;
+  nav: { about: string; services: string; partners: string; contact: string; login: string; menu: string; language: string };
+  hero: { title: [string, string]; lead: string };
+  companion: Entry;
+  energy: Entry;
+  chart: { title: string; features: Record<FeatureId, { label: string; value: string }>; cta: string };
+  phone: {
+    alt: string;
+    tabs: [string, string, string];
+    pillars: string;
+    balance: string;
+    year: string;
+    month: string;
+    day: string;
+    hour: string;
+    animals: Record<"rabbit" | "rat" | "horse", string>;
+    dayMaster: string;
+    dayMasterValue: string;
+    elements: Record<"wood" | "fire" | "earth" | "metal" | "water", string>;
   };
-  splash: { waiting: string };
-  hero: {
-    eyebrow: string;
-    title: string;
-    lead: string;
-  };
-  wobazi: {
-    kicker: string;
-    title: string;
-    lead: string;
-    cta: string;
-  };
-  about: {
-    kicker: string;
-    items: { n: string; title: string; body: string }[];
-    tagline: string;
-  };
+  about: { statement: string; tagline: string };
   services: {
-    kicker: string;
     title: string;
-    items: { seal: string; title: string; body: string }[];
-  };
-  partners: { kicker: string; title: string };
-  contact: {
-    kicker: string;
-    title: string;
-    lead: string;
-    emailLabel: string;
+    groups: Record<"know" | "guide" | "fortune", string>;
+    items: Record<ServiceId, Entry>;
     line: string;
   };
-  footer: {
-    blurb: string;
-    contact: string;
-    about: string;
-    wobazi: string;
-    copy: string;
-  };
+  free: Entry & { cta: string };
+  partners: string;
+  contact: { title: string; lead: string; line: string; email: string };
+  footer: { note: string; copy: string };
 };
 
 export const copy: Record<Lang, Copy> = {
   en: {
+    title: "U Destiny | Your daily guide to a better you",
+    description:
+      "An AI-powered self-understanding platform, guided by wisdom to help you understand yourself, feel empowered, and live with greater happiness.",
+    skip: "Skip to content",
     nav: {
-      services: "Our services",
       about: "About",
+      services: "Services",
       partners: "Partners",
       contact: "Contact",
-      cta: "Talk on LINE",
-      ctaShort: "LINE",
+      login: "Log in",
+      menu: "Menu",
+      language: "Language",
     },
-    splash: { waiting: "Opening the chart…" },
     hero: {
-      eyebrow: "U Destiny",
-      title: "Decode Inner,\nPerform Outer",
+      title: ["Decode Inner,", "Perform Outer"],
       lead: "Understand yourself from within so you can bring your full potential into the outside world.",
     },
-    wobazi: {
-      kicker: "U Destiny presents Wobazi.com",
-      title: "Plot your BaZi chart",
-      lead: "Wobazi is Master Alice’s Four Pillars reading — free, no account needed.",
-      cta: "Open Wobazi",
+    companion: {
+      title: "The Companion",
+      body: "A thoughtful companion by your side every day, offering guidance and staying with you through every moment.",
+    },
+    energy: {
+      title: "Positive Energy",
+      body: "Feel positive energy every day, living with more confidence, balance, and happiness.",
+    },
+    chart: {
+      title: "Your BaZi chart",
+      features: {
+        pillars: { label: "Character", value: "Four Pillars" },
+        elements: { label: "Balance", value: "Five Elements" },
+        luck: { label: "Timing", value: "Luck Cycle" },
+      },
+      cta: "Try 1 question free",
+    },
+    phone: {
+      alt: "U Destiny on a phone, showing a sample Four Pillars chart and its five-element balance",
+      tabs: ["Your chart", "Luck cycle", "Today"],
+      pillars: "Four Pillars",
+      balance: "Five Elements",
+      year: "Year",
+      month: "Month",
+      day: "Day",
+      hour: "Hour",
+      animals: { rabbit: "Rabbit", rat: "Rat", horse: "Horse" },
+      dayMaster: "Day Master",
+      dayMasterValue: "Yang Earth",
+      elements: { wood: "Wood", fire: "Fire", earth: "Earth", metal: "Metal", water: "Water" },
     },
     about: {
-      kicker: "U Destiny",
-      items: [
-        {
-          n: "1",
-          title: "The Companion",
-          body: "A thoughtful companion by your side every day, offering guidance, understanding you, and staying with you through every moment.",
-        },
-        {
-          n: "2",
-          title: "Decode Inner, Perform Outer",
-          body: "Understand yourself from within so you can bring your full potential into the outside world.",
-        },
-        {
-          n: "3",
-          title: "Positive Energy",
-          body: "We want you to feel positive energy every day, living with more confidence, balance, and happiness.",
-        },
-      ],
+      statement:
+        "An AI-powered self-understanding platform, guided by wisdom to help you understand yourself, feel empowered, and live with greater happiness.",
       tagline: "Your daily guide to a better you",
     },
     services: {
-      kicker: "The work",
       title: "Our services",
-      items: [
-        {
-          seal: "面",
-          title: "Face Reading",
-          body: "The physiognomy of the face tells of fortune and destiny — money, work, and love.",
-        },
-        {
-          seal: "隐",
-          title: "Secret Character",
-          body: "Meet the hidden character of the month, and the energy it asks you to use.",
-        },
-        {
-          seal: "纸",
-          title: "Lucky Wallpaper",
-          body: "Enhance auspiciousness according to the elements — work, popularity, fortune, fewer obstacles.",
-        },
-        {
-          seal: "数",
-          title: "Lucky Number",
-          body: "Personalized lucky numbers for phones, plates, and LINE IDs.",
-        },
-        {
-          seal: "问",
-          title: "5 Fortune Questions",
-          body: "A daily horoscope beside you for 365 days: career, finance, love, tips, and advice.",
-        },
-        {
-          seal: "言",
-          title: "Daily Quote",
-          body: "Daily advice to keep you close to what — and who — matters.",
-        },
-        {
-          seal: "爱",
-          title: "Love Horoscope",
-          body: "Monthly love fortune, with blessings and practices to keep love fresh.",
-        },
-        {
-          seal: "周",
-          title: "Weekly Character",
-          body: "What you will meet this week, and the character that carries you through it.",
-        },
-        {
-          seal: "日",
-          title: "Lucky Day",
-          body: "Days to start a job, a business, a car, a contract.",
-        },
-        {
-          seal: "宅",
-          title: "Bazi",
-          body: "Feng Shui tips and advice for home, office, factory, and company.",
-        },
-        {
-          seal: "护",
-          title: "Mutelulu Amulet",
-          body: "Scented candles, stones, lucky bracelets, and other spiritual tools.",
-        },
-        {
-          seal: "文",
-          title: "Mutelulu Content",
-          body: "Articles for the spiritually curious.",
-        },
-      ],
+      groups: { know: "Know yourself", guide: "Guide your days", fortune: "Invite good fortune" },
+      line: "On LINE",
+      items: {
+        face: { title: "Face Reading", body: "What your features say about money, work, and love." },
+        secret: { title: "Secret Character", body: "The hidden character of the month, and the energy it asks you to use." },
+        weekly: { title: "Weekly Character", body: "What you will meet this week, and who carries you through it." },
+        love: { title: "Love Horoscope", body: "Monthly love fortune, with practices to keep love fresh." },
+        questions: { title: "5 Fortune Questions", body: "A daily horoscope for career, finance, love, tips, and advice." },
+        quote: { title: "Daily Quote", body: "A few words each day to keep you close to what matters." },
+        day: { title: "Lucky Day", body: "The right day for a new job, business, car, or contract." },
+        content: { title: "Mutelulu Content", body: "Articles for the spiritually curious." },
+        number: { title: "Lucky Number", body: "Personal numbers for phones, plates, and LINE IDs." },
+        wallpaper: { title: "Lucky Wallpaper", body: "Matched to your element for work, popularity, and fortune." },
+        bazi: { title: "Bazi", body: "Feng shui advice for home, office, factory, and company." },
+        amulet: { title: "Mutelulu Amulet", body: "Scented candles, stones, and lucky bracelets." },
+      },
     },
-    partners: { kicker: "With", title: "Our Partners" },
+    free: {
+      title: "Try one question for free",
+      body: "See what a U Destiny reading feels like before you choose a service.",
+      cta: "Try it free",
+    },
+    partners: "Our partners",
     contact: {
-      kicker: "Reach us",
       title: "Contact us",
-      lead: "Write, call on LINE, or find U Destiny on the channels you already use.",
-      emailLabel: "E-mail",
-      line: "LINE",
+      lead: "Send an email, chat on LINE, or find U Destiny on the channels you already use.",
+      line: "Chat on LINE",
+      email: "Email",
     },
     footer: {
-      blurb: "An AI-powered self-understanding platform. Your daily guide to a better you.",
-      contact: "Contact us",
-      about: "About us",
-      wobazi: "Also on Wobazi",
-      copy: "Copyright By UDestiny, All Rights Reserved.",
+      note: "BaZi-inspired reflection • Not a scientific measurement",
+      copy: "Copyright by UDestiny. All rights reserved.",
     },
   },
   th: {
+    title: "U Destiny | ไกด์ประจำวันสู่ตัวคุณที่ดีกว่า",
+    description:
+      "แพลตฟอร์มที่ใช้ AI และศาสตร์การเข้าใจตัวเองเป็นแนวทาง เพื่อให้คุณเข้าใจตัวเอง มีพลัง และมีความสุข",
+    skip: "ข้ามไปยังเนื้อหา",
     nav: {
-      services: "บริการของเรา",
       about: "เกี่ยวกับเรา",
+      services: "บริการ",
       partners: "พาร์ทเนอร์",
       contact: "ติดต่อเรา",
-      cta: "คุยทาง LINE",
-      ctaShort: "LINE",
+      login: "เข้าสู่ระบบ",
+      menu: "เมนู",
+      language: "ภาษา",
     },
-    splash: { waiting: "กำลังเปิดดวง…" },
     hero: {
-      eyebrow: "U Destiny",
-      title: "Decode Inner,\nPerform Outer",
+      title: ["Decode Inner,", "Perform Outer"],
       lead: "เข้าใจตัวเองจากข้างใน เพื่อแสดงศักยภาพออกมาอย่างเต็มที่ในโลกภายนอก",
     },
-    wobazi: {
-      kicker: "U Destiny นำเสนอ Wobazi.com",
-      title: "จัดแผนภูมิปาจื้อของคุณ",
-      lead: "Wobazi คือการอ่านสี่เสาของมาสเตอร์อลิซ — ฟรี ไม่ต้องมีบัญชี",
-      cta: "เปิด Wobazi",
+    companion: {
+      title: "เพื่อนคู่คิด",
+      body: "อยู่กับคุณทุกวัน ให้คำแนะนำ เข้าใจคุณ และอยู่เคียงข้างในทุกช่วงเวลา",
+    },
+    energy: {
+      title: "พลังบวก",
+      body: "มีพลังบวกทุกวัน ใช้ชีวิตอย่างมั่นใจ สมดุล และมีความสุขมากขึ้น",
+    },
+    chart: {
+      title: "ผังปาจื้อของคุณ",
+      features: {
+        pillars: { label: "ตัวตน", value: "สี่เสา" },
+        elements: { label: "สมดุล", value: "ห้าธาตุ" },
+        luck: { label: "จังหวะชีวิต", value: "วัยจร" },
+      },
+      cta: "ทดลองฟรี 1 คำถาม",
+    },
+    phone: {
+      alt: "U Destiny บนโทรศัพท์ แสดงตัวอย่างผังสี่เสาและสมดุลห้าธาตุ",
+      tabs: ["ผังของคุณ", "วัยจร", "วันนี้"],
+      pillars: "สี่เสา",
+      balance: "ห้าธาตุ",
+      year: "ปี",
+      month: "เดือน",
+      day: "วัน",
+      hour: "ยาม",
+      animals: { rabbit: "เถาะ", rat: "ชวด", horse: "มะเมีย" },
+      dayMaster: "ธาตุประจำตัว",
+      dayMasterValue: "ดินหยาง",
+      elements: { wood: "ไม้", fire: "ไฟ", earth: "ดิน", metal: "ทอง", water: "น้ำ" },
     },
     about: {
-      kicker: "U Destiny",
-      items: [
-        {
-          n: "1",
-          title: "The Companion",
-          body: "เพื่อนคู่คิดที่อยู่กับคุณทุกวัน ให้คำแนะนำ เข้าใจคุณ และอยู่เคียงข้างในทุกช่วงเวลา",
-        },
-        {
-          n: "2",
-          title: "Decode Inner, Perform Outer",
-          body: "เข้าใจตัวเองจากข้างใน เพื่อแสดงศักยภาพออกมาอย่างเต็มที่ในโลกภายนอก",
-        },
-        {
-          n: "3",
-          title: "Positive Energy",
-          body: "อยากให้คุณมีพลังบวกทุกวัน ใช้ชีวิตอย่างมั่นใจ สมดุล และมีความสุขมากขึ้น",
-        },
-      ],
-      tagline: "Your daily guide to a better you",
+      statement:
+        "แพลตฟอร์มที่ใช้ AI และศาสตร์การเข้าใจตัวเองเป็นแนวทาง เพื่อให้คุณเข้าใจตัวเอง มีพลัง และมีความสุข",
+      tagline: "ไกด์ประจำวันสู่ตัวคุณที่ดีกว่า",
     },
     services: {
-      kicker: "งานของเรา",
       title: "บริการของเรา",
-      items: [
-        {
-          seal: "面",
-          title: "โหงวเฮ้ง",
-          body: "โหงวเฮ้ง ใบหน้าบอกวาสนา ชะตาชีวิต — การเงิน การงาน ความรัก",
-        },
-        {
-          seal: "隐",
-          title: "คาแรกเตอร์ที่ซ่อนในตัวคุณ",
-          body: "พบคาแรกเตอร์ที่ซ่อนในตัวคุณ และพลังบวกที่พร้อมผลักดันให้ก้าวผ่านทุกอย่าง",
-        },
-        {
-          seal: "纸",
-          title: "วอลเปเปอร์มงคล",
-          body: "เสริมมงคลตามธาตุ สำหรับเพิ่มโอกาสงาน เสริมเมตตา กระตุ้นโชคลาภ แคล้วคลาดอุปสรรค",
-        },
-        {
-          seal: "数",
-          title: "เลขมงคลประจำตัว",
-          body: "แนะนำเลขดีเสริมดวงเฉพาะคุณ ทั้งเบอร์โทร เลขทะเบียนรถ และเลขเสริมหลังไลน์",
-        },
-        {
-          seal: "问",
-          title: "คำถามดวง 5 คำถาม",
-          body: "ดวงประจำวัน เหมือนมีซินแสอยู่ข้างตัว 365 วัน — การงาน การเงิน ความรัก เคล็ดเสริมดวง",
-        },
-        {
-          seal: "言",
-          title: "คำพลังบวกประจำวัน",
-          body: "คำแนะนำประจำวัน ให้คุณใกล้ชิดกับสิ่งที่สำคัญ",
-        },
-        {
-          seal: "爱",
-          title: "ดวงความรัก",
-          body: "ดวงความรักประจำเดือน พร้อมเคล็ดและคาถาสายมูเสริมรัก",
-        },
-        {
-          seal: "周",
-          title: "คาแรกเตอร์ประจำสัปดาห์",
-          body: "ดวงรายสัปดาห์ — คุณจะพบอะไรบ้างในสัปดาห์นี้",
-        },
-        {
-          seal: "日",
-          title: "ฤกษ์ดี",
-          body: "วันเริ่มงานใหม่ วันเริ่มธุรกิจ วันออกรถ วันเซ็นสัญญา",
-        },
-        {
-          seal: "宅",
-          title: "เคล็ดลับฮวงจุ้ย",
-          body: "เคล็ดลับฮวงจุ้ยและทิปต่างๆ สำหรับบ้าน ออฟฟิศ โรงงาน บริษัท",
-        },
-        {
-          seal: "护",
-          title: "สินค้าและบริการ",
-          body: "สินค้าและบริการสายมู เช่น เทียนหอม หิน กำไลมงคล",
-        },
-        {
-          seal: "文",
-          title: "บทความสายมู",
-          body: "สายมูต้องมา — บทความมูเตลูๆ",
-        },
-      ],
+      groups: { know: "รู้จักตัวเอง", guide: "นำทางทุกวัน", fortune: "เสริมสิริมงคล" },
+      line: "ทาง LINE",
+      items: {
+        face: { title: "โหงวเฮ้ง", body: "ใบหน้าบอกวาสนา ทั้งการเงิน การงาน และความรัก" },
+        secret: { title: "คาแรกเตอร์ที่ซ่อนในตัวคุณ", body: "พบตัวตนที่ซ่อนอยู่ และพลังบวกที่พร้อมผลักดันคุณ" },
+        weekly: { title: "คาแรกเตอร์ประจำสัปดาห์", body: "ดวงรายสัปดาห์ คุณจะพบอะไรบ้างในสัปดาห์นี้" },
+        love: { title: "ดวงความรัก", body: "ดวงความรักประจำเดือน พร้อมเคล็ดเสริมรัก" },
+        questions: { title: "คำถามดวง 5 คำถาม", body: "ดวงประจำวัน ทั้งการงาน การเงิน ความรัก และเคล็ดเสริมดวง" },
+        quote: { title: "คำพลังบวกประจำวัน", body: "คำแนะนำประจำวัน ให้คุณใกล้ชิดกับสิ่งที่สำคัญ" },
+        day: { title: "ฤกษ์ดี", body: "วันเริ่มงานใหม่ เริ่มธุรกิจ ออกรถ หรือเซ็นสัญญา" },
+        content: { title: "บทความสายมู", body: "เสริมเคล็ดลับปังสำหรับสายมู" },
+        number: { title: "เลขมงคลประจำตัว", body: "เลขดีเฉพาะคุณ สำหรับเบอร์โทร ทะเบียนรถ และไอดีไลน์" },
+        wallpaper: { title: "วอลเปเปอร์มงคล", body: "เสริมมงคลตามธาตุ ทั้งการงาน เมตตา และโชคลาภ" },
+        bazi: { title: "เคล็ดลับฮวงจุ้ย", body: "คำแนะนำสำหรับบ้าน ออฟฟิศ โรงงาน และบริษัท" },
+        amulet: { title: "สินค้าและบริการ", body: "เทียนหอม หิน และกำไลมงคล" },
+      },
     },
-    partners: { kicker: "ด้วยกัน", title: "พาร์ทเนอร์ของเรา" },
+    free: {
+      title: "ทดลองฟรี 1 คำถาม",
+      body: "ลองสัมผัสคำทำนายจาก U Destiny ก่อนเลือกบริการ",
+      cta: "ทดลองฟรี",
+    },
+    partners: "พาร์ทเนอร์ของเรา",
     contact: {
-      kicker: "ถึงเรา",
       title: "ติดต่อเรา",
-      lead: "เขียนอีเมล คุยทาง LINE หรือหา U Destiny ในช่องทางที่คุณใช้อยู่",
-      emailLabel: "E-mail",
-      line: "LINE",
+      lead: "ส่งอีเมล แชททาง LINE หรือติดตาม U Destiny ในช่องทางที่คุณใช้อยู่",
+      line: "แชททาง LINE",
+      email: "อีเมล",
     },
     footer: {
-      blurb: "แพลตฟอร์ม AI เพื่อเข้าใจตัวเอง ไกด์รายวันสู่ตัวคุณที่ดีกว่า",
-      contact: "ติดต่อเรา",
-      about: "เกี่ยวกับเรา",
-      wobazi: "ดูดวงบน Wobazi",
-      copy: "Copyright By UDestiny, All Rights Reserved.",
-    },
-  },
-  zh: {
-    nav: {
-      services: "我们的服务",
-      about: "关于",
-      partners: "合作伙伴",
-      contact: "联系我们",
-      cta: "用 LINE 聊",
-      ctaShort: "LINE",
-    },
-    splash: { waiting: "正在开盘…" },
-    hero: {
-      eyebrow: "U Destiny",
-      title: "Decode Inner,\nPerform Outer",
-      lead: "从内在理解自己，才能把全部潜能带到外面的世界。",
-    },
-    wobazi: {
-      kicker: "U Destiny 呈献 Wobazi.com",
-      title: "排出你的八字命盘",
-      lead: "Wobazi 是 Master Alice 的四柱解读 — 免费，无需账号。",
-      cta: "打开 Wobazi",
-    },
-    about: {
-      kicker: "U Destiny",
-      items: [
-        {
-          n: "1",
-          title: "The Companion",
-          body: "一位体贴的伴侣，每天在你身边给予指引、理解你，并陪伴你度过每一刻。",
-        },
-        {
-          n: "2",
-          title: "Decode Inner, Perform Outer",
-          body: "从内在理解自己，才能把全部潜能带到外面的世界。",
-        },
-        {
-          n: "3",
-          title: "Positive Energy",
-          body: "希望你每天都能感到正向的能量，更自信、更平衡、更幸福地生活。",
-        },
-      ],
-      tagline: "Your daily guide to a better you",
-    },
-    services: {
-      kicker: "馆务",
-      title: "我们的服务",
-      items: [
-        {
-          seal: "面",
-          title: "面相",
-          body: "面相说出命运 — 财运、事业、感情。",
-        },
-        {
-          seal: "隐",
-          title: "隐藏性格",
-          body: "认识这个月藏在你身上的性格，以及它要你使用的能量。",
-        },
-        {
-          seal: "纸",
-          title: "吉祥壁纸",
-          body: "按五行增强吉气 — 工作、人缘、财运，少些障碍。",
-        },
-        {
-          seal: "数",
-          title: "幸运数字",
-          body: "为你量身的吉数：电话、车牌、LINE 尾号。",
-        },
-        {
-          seal: "问",
-          title: "五问运势",
-          body: "365 天的每日运势：事业、财运、感情、tips 与建议。",
-        },
-        {
-          seal: "言",
-          title: "每日金句",
-          body: "每日一句，让你靠近真正重要的人与事。",
-        },
-        {
-          seal: "爱",
-          title: "爱情运势",
-          body: "每月情缘，以及让爱保持新鲜的祝福与做法。",
-        },
-        {
-          seal: "周",
-          title: "本周性格",
-          body: "这一周你会遇见什么，以及带你走过去的性格。",
-        },
-        {
-          seal: "日",
-          title: "吉日",
-          body: "开工、开业、购车、签约的好日子。",
-        },
-        {
-          seal: "宅",
-          title: "八字 · 风水",
-          body: "家、办公室、工厂、公司的风水提示。",
-        },
-        {
-          seal: "护",
-          title: "护身与器物",
-          body: "香薰蜡烛、水晶、手链等灵性用品。",
-        },
-        {
-          seal: "文",
-          title: "文章",
-          body: "写给对灵性好奇的人。",
-        },
-      ],
-    },
-    partners: { kicker: "同行", title: "我们的合作伙伴" },
-    contact: {
-      kicker: "找到我们",
-      title: "联系我们",
-      lead: "写信、用 LINE，或在你已经在用的渠道找到 U Destiny。",
-      emailLabel: "E-mail",
-      line: "LINE",
-    },
-    footer: {
-      blurb: "以 AI 理解自己。每日指南，成为更好的自己。",
-      contact: "联系我们",
-      about: "关于我们",
-      wobazi: "也可在 Wobazi 排盘",
-      copy: "Copyright By UDestiny, All Rights Reserved.",
+      note: "ภาพสะท้อนตัวตนตามแนวปาจื้อ • ไม่ใช่การวัดผลทางวิทยาศาสตร์",
+      copy: "สงวนลิขสิทธิ์โดย UDestiny",
     },
   },
 };
 
-export const STEMS = ["甲", "乙", "丙", "丁", "戊", "己", "庚", "辛", "壬", "癸"] as const;
-export const BRANCHES = ["子", "丑", "寅", "卯", "辰", "巳", "午", "未", "申", "酉", "戌", "亥"] as const;
-
-export const PILLAR_META = [
-  { hanzi: "年", en: "Year", pinyin: "Nián", about: "Ancestry · the energy you carry" },
-  { hanzi: "月", en: "Month", pinyin: "Yuè", about: "Climate · the season that shaped you" },
-  { hanzi: "日", en: "Day", pinyin: "Rì", about: "You · the character that is the self" },
-  { hanzi: "时", en: "Hour", pinyin: "Shí", about: "Inner world · what you build after 40" },
-] as const;
-
 export const PARTNERS = [
-  { alt: "VANAPAN", src: "https://udestiny-cms-u58935.vm.elestio.app/assets/3807c131-4119-4703-a8c5-dcb71dbb75ca" },
-  { alt: "Tops Care", src: "https://udestiny-cms-u58935.vm.elestio.app/assets/f4edfb8d-4b0f-4cc5-be76-642a8aef3207" },
-  { alt: "Smart me", src: "https://udestiny-cms-u58935.vm.elestio.app/assets/6462d946-0ff7-487f-9b36-605bb1c0c653" },
-  { alt: "Tops Vita", src: "https://udestiny-cms-u58935.vm.elestio.app/assets/1695f501-711f-4ac0-8c81-a89847e2ba2b" },
-  { alt: "AIS", src: "https://udestiny-cms-u58935.vm.elestio.app/assets/4eee5298-8aba-44bf-a4d6-ee51bbefa47a" },
-  { alt: "PET'N ME", src: "https://udestiny-cms-u58935.vm.elestio.app/assets/0ccb8d12-8c5f-4ed3-b456-c84dd2da7487" },
-  { alt: "CATS", src: "https://udestiny-cms-u58935.vm.elestio.app/assets/bc5235a2-a9b8-4965-b47c-a71be9594609" },
-  { alt: "SPARK", src: "https://udestiny-cms-u58935.vm.elestio.app/assets/1a32fccc-64a6-4112-b091-fdfd6c69c936" },
-  { alt: "SYNCS", src: "https://udestiny-cms-u58935.vm.elestio.app/assets/f5e12d2e-3c3e-4975-b8fc-57b9cacb8d39" },
-  { alt: "ANDALA", src: "https://udestiny-cms-u58935.vm.elestio.app/assets/3bcff061-eaf6-4913-b616-1e0c47ca9e00" },
+  { name: "Vanapan", file: "vanapan" },
+  { name: "Tops Care", file: "tops-care" },
+  { name: "Smart Me for Success", file: "smart-me" },
+  { name: "Tops Vita", file: "tops-vita" },
+  { name: "Pet'n Me", file: "petnme" },
+  { name: "Lukfook Jewellery", file: "lukfook" },
+  { name: "AIS", file: "ais" },
+  { name: "Spark", file: "spark" },
+  { name: "Syncs", file: "syncs" },
+  { name: "Mandala Essential Souls", file: "mandala" },
 ];
-
-export const SOCIALS = [
-  { id: "facebook", name: "Facebook", href: "https://www.facebook.com/UdestinyAi" },
-  { id: "instagram", name: "Instagram", href: "https://www.instagram.com/udestinyai/" },
-  { id: "line", name: "LINE", href: "https://lin.ee/iI4t8Bj" },
-  { id: "whatsapp", name: "WhatsApp", href: "https://chat.whatsapp.com/CqiLt1JMmPA98qyM1nzE29" },
-  { id: "telegram", name: "Telegram", href: "https://t.me/+OxWWwoXC_8AwZjk1" },
-  { id: "tiktok", name: "TikTok", href: "https://www.tiktok.com/@udestinyai" },
-  { id: "youtube", name: "YouTube", href: "https://www.youtube.com/@UDestiny" },
-] as const;

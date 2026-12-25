@@ -5,4 +5,7 @@ export default defineConfig({
   plugins: [react()],
   base: process.env.GITHUB_ACTIONS ? "/udestiny/" : "/",
   server: { port: 5173, host: true },
+  build: {
+    rollupOptions: { input: ["index.html", "en/index.html", "th/index.html"] },
+  },
 });
